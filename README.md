@@ -39,7 +39,10 @@ Saat dipakai di Gemini, versi Claude sering terasa "tidak diikuti" atau balik ke
 | **SeNyawer** (`senyawer.web.id`) | Editorial modern, creator SaaS | Putih `#ffffff` / `#fafafa` (dark `#000`/`#141414`), CTA `#111111`, **micro-aksen `#fe2c55`** (< 3%) | `Plus Jakarta Sans` (`-0.045em` display) · kartu `12–16px`, hero CTA pill | Mockup iPhone overlay live + stats strip 3 kolom + bento 7+5 / 5+7 |
 | **StreadPay** (`streadpay.com`) | Swiss stark, fintech API | Putih `#ffffff` + band `#f4f4f4` (dark `#000`/`#0b0b0b`), CTA `#000000`, garis `#dedede` | `Schibsted Grotesk` + `IBM Plex Mono` · **tombol kotak `10px`** (bukan pill) | Bot QRIS animasi + kalkulator biaya interaktif + CTA band `#000` |
 
-- **Mandatory Verification Loop:** Wajib menjalankan `find_native_dialogs.py` + `style_audit.py` + `check_all.js` (atau screenshot Chrome `375px` & `1280px`) dan inspeksi visual sebelum selesai — tidak berhenti di draft pertama.
+- **Anti-Bloat Copywriting Gate + [`copy_audit.py`](nuansa-ui-ux-design/scripts/copy_audit.py) *(baru)*:** Mencegah Gemini menulis teks panjang/basa-basi ("Selamat datang di...", "Solusi terbaik...", kartu penuh paragraf, section tambahan yang tidak diminta):
+  - Batas keras jumlah kata: `<h1>` ≤ 8 kata, `<p>` UI ≤ 20 kata, deskripsi kartu ≤ 15 kata (total kartu ≤ 25 kata), tombol ≤ 3 kata, intro judul admin = 0 kata.
+  - Daftar frasa AI fluff Indonesia & Inggris yang diblokir otomatis oleh `copy_audit.py --strict` (tanpa dependency eksternal, langsung jalan via Python bawaan).
+- **Mandatory Verification Loop:** Wajib menjalankan `find_native_dialogs.py` + `copy_audit.py --strict` + `style_audit.py` + `check_all.js` (atau screenshot Chrome `375px` & `1280px`) dan inspeksi visual sebelum selesai — tidak berhenti di draft pertama.
 - **`GEMINI.md` siap pakai:** File instruksi ringkas di root repo untuk ditempel langsung ke project Gemini CLI / Antigravity.
 
 ---
@@ -112,17 +115,18 @@ cp GEMINI.md /path/to/project/GEMINI.md
     │   ├── reference-images.md      # Borrow vs leave behind untuk screenshot referensi
     │   ├── heuristics.md            # Evaluasi 10 heuristik Nielsen
     │   └── audit-checklist.md       # Checklist audit halaman & QA akhir
-    ├── assets/                      # starter/nuansa.css, examples/, theme.js/.css, ui-feedback.js/.css, ui-controls.css, ui-scroll.js, charts.js
-    ├── scripts/                     # check_all.js, responsive_check.js, state_check.js, find_pages.py, find_native_dialogs.py, style_audit.py, extract_colors.py, analyze_references.py, extract_design.js, before_after.js, make_styleguide.py, login_state.js
+    ├── assets/                      # starter/nuansa.css, starter/landing.css, examples/ (admin-produk, admin-statistik, landing-showcase), theme.js/.css, ui-feedback.js/.css, ui-controls.css, ui-scroll.js, charts.js
+    ├── scripts/                     # check_all.js, responsive_check.js, state_check.js, find_pages.py, find_native_dialogs.py, copy_audit.py, style_audit.py, extract_colors.py, analyze_references.py, extract_design.js, before_after.js, make_styleguide.py, login_state.js
     └── evals/                       # Suite evaluasi kasus uji
 ```
 
 ---
 
-## Uji Cepat Script (Opsional / Jika Node & Python Tersedia)
+## Uji Cepat Script
 
 ```bash
 python nuansa-ui-ux-design/scripts/find_native_dialogs.py path/ke/project
+python nuansa-ui-ux-design/scripts/copy_audit.py path/ke/project --strict
 python nuansa-ui-ux-design/scripts/style_audit.py path/ke/project
 node   nuansa-ui-ux-design/scripts/check_all.js --root path/ke/project
 python nuansa-ui-ux-design/scripts/extract_colors.py logo.png

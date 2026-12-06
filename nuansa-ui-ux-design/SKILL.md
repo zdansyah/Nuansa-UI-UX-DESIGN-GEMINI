@@ -117,11 +117,16 @@ Never hardcode random hover/soft/text shades. Always compute or define these sem
 **Non-Negotiable Polish Details (Must Include):**
 1. **One Inline SVG `<symbol>` Sprite:** Define crisp `viewBox="0 0 24 24"` `<symbol>` icons (`stroke="currentColor"`, `fill="none"`, `stroke-width="1.75"`, `16/20/24px`). Never mix icon packs or use emojis.
 2. **One Primary Action Per View:** At most 1 filled primary CTA per screen/hero/card (`--color-action`); others are secondary (`1px solid var(--color-border-strong)`), ghost, or text links. Side-by-side buttons MUST share height (`40px` default, `32px` sm, `44–48px` hero), radius, and font size (`white-space: nowrap`).
-3. **Strict Text Diet & Two-Tone Hierarchy:** Match the user's language (English, Indonesian, etc.).
-   - Hero (headline + subtext + CTA): **≤ 30 words** (headline ≤ 8 words with `.hl-muted` or `.hl-mark`, subtext ≤ 2 lines).
-   - Card description: **≤ 15 words** (**1-1-1 anatomy**: 1 title + 1 muted meta line + 1 visual/number/action).
-   - Button label: **≤ 3 words** (verb + object: *"Save product"*, *"Open Dashboard"*, *"Simpan produk"*; NEVER *"OK"*, *"Submit"*, *"Click here"*).
-   - Tabular numerals (`font-variant-numeric: tabular-nums`) with small muted units (`120<small>pcs</small>`, `$1,680`, `Rp68,8 jt`) formatted via `Intl.NumberFormat` matching `<html lang>`.
+3. **Strict Anti-Bloat Copywriting (Hard Word Caps — Cut 50% Before Shipping):**
+   - **Never add unrequested filler sections** (no *"About Us"*, *"Why Choose Us"*, fake testimonials, or newsletter walls unless asked).
+   - **Hard limits** (match user's language):
+     - Hero (headline + subtext + CTA): **≤ 30 words** (`<h1>` ≤ 8 words with `.hl-muted`/`.hl-mark`, subtext ≤ 15 words / 1–2 lines).
+     - Page intro under `<h1>` (admin/tools): **0 words** (title + primary action only).
+     - Card (`1-1-1`): **1 title (≤ 4 words) + 1 line (≤ 12–15 words) + 0/1 action (≤ 3 words)**. Total ≤ 25 words per card.
+     - Any UI `<p>` outside `<article>`/`.prose`: **≤ 20 words**.
+     - Button / nav / chip / label: **1–3 words** (verb + object: *"Save product"*, *"Open Dashboard"*, *"Simpan produk"*; NEVER *"OK"*, *"Submit"*, *"Click here"*).
+   - **BANNED AI Fluff Phrases (Zero Tolerance):** NEVER write *"Selamat datang di…"*, *"Solusi terbaik/terlengkap/terpercaya"*, *"Dirancang khusus untuk…"*, *"Dengan teknologi canggih/AI"*, *"Memudahkan Anda dalam…"*, *"Anda dapat dengan mudah…"*, *"Welcome to the future…"*, *"Next-gen / cutting-edge / revolutionary / supercharge / empower / effortlessly"*.
+   - **Replace Prose With UI:** Turn sentences into numbers, badges, chips, progress bars, and `Intl.NumberFormat` tabular figures (`120<small>pcs</small>`, `$1,680`, `Rp68,8 jt`).
 4. **Product-as-Hero + Interactive Mini-Demos:** Landing heroes use a live interactive HTML/CSS product preview or working tool (not stock art). Bento feature cards include real HTML/CSS mini-demos (clickable chips, live status row, bar preview, hatched progress).
 5. **Every State & Zero Native Dialogs:** Implement loading skeletons, empty states (icon + message + 1st action), inline form validation (`aria-invalid="true"` + `.field__error`), error + retry, `hover` / `:focus-visible` / `active` / `disabled`, `table--stack` at `375px`, and anti-flash `<head>` theme boot script. Never use `alert/confirm/prompt` — use `assets/ui-feedback.js/.css` (`UI.toast`, `await UI.confirm`, `await UI.prompt`, `data-confirm="…"`).
 
@@ -133,6 +138,7 @@ Do NOT declare done after writing code once. Run verification and fix every find
 
 1. **Always run the zero-dependency Python checks:**
    - `python3 <skill>/scripts/find_native_dialogs.py <root>` → **must be 0** native `alert/confirm/prompt`.
+   - `python3 <skill>/scripts/copy_audit.py <root> --strict` → **must be 0** bloated cards, >20-word UI paragraphs, >8-word headings, >3-word buttons, or banned AI fluff.
    - `python3 <skill>/scripts/style_audit.py <root>` → verify zero off-grid `px` chaos, zero `!important` hacks, single icon library, and consolidated tokens.
    - Multi-page apps: `python3 <skill>/scripts/find_pages.py <root> --verify REDESIGN-CHECKLIST.md` → **100% ticked, 0 missed pages**.
 2. **Visual & Layout Check (Playwright OR Headless Chrome / Browser Preview):**
@@ -173,4 +179,4 @@ Do NOT read all 25 files upfront. Open only the specific reference needed for th
 
 **Bundled Assets (`assets/`):** `starter/nuansa.css` (admin/app mechanics) · `starter/landing.css` (landing mechanics + `organic`/`editorial`/`swiss` skins) · `examples/skins.css` · `examples/admin-produk.html`, `admin-statistik.html`, `landing-showcase.html`, `styleguide.html` (quality anchors) · `theme.js/.css` (runtime theming + picker) · `ui-feedback.js/.css` (toast, confirm, prompt, inline validation, tooltips) · `ui-controls.css` (styled native inputs) · `ui-scroll.js` · `charts.js`.
 
-**Bundled Scripts (`scripts/`):** `check_all.js`, `responsive_check.js`, `state_check.js`, `find_pages.py`, `find_native_dialogs.py`, `style_audit.py`, `extract_colors.py`, `analyze_references.py`, `extract_design.js`, `before_after.js`, `make_styleguide.py`, `login_state.js`.
+**Bundled Scripts (`scripts/`):** `check_all.js`, `responsive_check.js`, `state_check.js`, `find_pages.py`, `find_native_dialogs.py`, `copy_audit.py`, `style_audit.py`, `extract_colors.py`, `analyze_references.py`, `extract_design.js`, `before_after.js`, `make_styleguide.py`, `login_state.js`.

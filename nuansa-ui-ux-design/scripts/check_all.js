@@ -135,6 +135,13 @@ function lastLine(out, re) {
     if (r.code !== 0) console.log(r.out.trim().split('\n').slice(1, 25).join('\n'));
   }
 
+  // 2b. Copy bloat & AI fluff
+  {
+    const r = run(PY, [path.join(HERE, 'copy_audit.py'), root, '--strict']);
+    add('Low-text copy & zero AI fluff', r.code === 0 ? 'PASS' : 'FAIL', r.out.trim().split('\n')[0]);
+    if (r.code !== 0) console.log(r.out.trim().split('\n').slice(1, 25).join('\n'));
+  }
+
   // Routes from the project scan
   const scan = run(PY, [path.join(HERE, 'find_pages.py'), root, '--json']);
   let pages = [];
