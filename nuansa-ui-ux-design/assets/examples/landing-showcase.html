@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KasirWarung — Catat penjualan &amp; QRIS dari HP</title>
+<!--
+  Reference implementation for landing & product sites (references/landing-page.md,
+  references/reference-benchmarks.md). Supports ?skin=organic|editorial|swiss and
+  light/dark mode persistence via localStorage without FOUC.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../starter/landing.css">
+<link rel="stylesheet" href="../ui-controls.css">
+<link rel="stylesheet" href="../ui-feedback.css">
+<script>
+  (function () {
+    try {
+      var d = document.documentElement;
+      var s = new URLSearchParams(location.search).get('skin');
+      if (s) d.setAttribute('data-skin', s);
+      var m = localStorage.getItem('nuansa-landing-mode') || 'light';
+      var dark = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      d.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M4 16v2a2 2 0 0 0 2 2h2M16 20h2a2 2 0 0 0 2-2v-2M7 12h10"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+</svg>
+<a class="skip-link" href="#konten">Lompat ke konten</a>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="#">
+      <span class="brand__mark"><svg class="icon icon--sm"><use href="#i-pos"/></svg></span>
+      <span>KasirWarung</span>
+    </a>
+    <nav class="nav__links" aria-label="Utama">
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#mulai">Harga</a>
+    </nav>
+    <div class="nav__actions">
+      <div class="theme-seg" role="group" aria-label="Tema tampilan">
+        <button type="button" data-mode="light" aria-pressed="true">Terang</button>
+        <button type="button" data-mode="dark" aria-pressed="false">Gelap</button>
+      </div>
+      <a class="btn btn--primary btn--sm nav__cta" href="#mulai">Mulai gratis</a>
+      <button class="icon-btn nav__menu-btn" id="navMenuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navDrawer">
+        <svg class="icon icon--sm"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="nav-drawer" id="navDrawer" aria-label="Menu mobile" hidden>
+  <a href="#cara-kerja">Cara kerja</a>
+  <a href="#fitur">Fitur</a>
+  <a href="#mulai">Harga</a>
+  <a class="btn btn--primary" href="#mulai">Mulai gratis</a>
+</nav>
+
+<main id="konten">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <span class="eyebrow-pill"><span class="eyebrow-pill__dot" aria-hidden="true"></span>Gratis &middot; Setup 5 menit</span>
+        <h1 class="hero__title">Catat jualan warung,<span class="hl-muted">cetak struk dari HP.</span></h1>
+        <p class="hero__sub">Scan barcode pakai kamera, terima QRIS langsung masuk. Data tersimpan rapi di HP tanpa biaya bulanan.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#mulai">Mulai gratis &rarr;</a>
+          <a class="btn btn--ghost" href="#cara-kerja">Cara kerjanya</a>
+        </div>
+        <div class="proof-strip" aria-label="Ringkasan">
+          <div><strong>&lt; 3 dtk</strong><span>Scan barcode</span></div>
+          <div><strong>Rp0</strong><span>Potongan QRIS</span></div>
+          <div><strong>Offline</strong><span>Tetap jalan</span></div>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone" aria-label="Simulasi aplikasi kasir">
+          <div class="phone__screen">
+            <div class="phone__island" aria-hidden="true"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8125rem;font-weight:800">
+              <span>Kasir Hari Ini</span>
+              <span style="background:var(--color-primary-soft);color:var(--color-primary-text);padding:2px 8px;border-radius:999px;font-size:.75rem">Shift 1</span>
+            </div>
+            <button type="button" class="bento-card" style="padding:10px 12px;text-align:left;cursor:pointer;gap:2px" data-add="12000" data-name="Kopi Susu">
+              <span style="display:flex;justify-content:space-between;width:100%;font-size:.8125rem;font-weight:700"><span>Kopi Susu Gula Aren</span><span class="num">+ Rp12.000</span></span>
+              <span class="muted" style="font-size:.75rem">Tap untuk tambah</span>
+            </button>
+            <button type="button" class="bento-card" style="padding:10px 12px;text-align:left;cursor:pointer;gap:2px" data-add="2000" data-name="Gorengan">
+              <span style="display:flex;justify-content:space-between;width:100%;font-size:.8125rem;font-weight:700"><span>Gorengan Hangat</span><span class="num">+ Rp2.000</span></span>
+              <span class="muted" style="font-size:.75rem">Tap untuk tambah</span>
+            </button>
+            <div style="margin-top:auto;background:var(--color-ink);color:var(--color-on-ink);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center">
+              <div><span style="font-size:.6875rem;opacity:.7;display:block">Total tagihan</span><strong class="num" id="demoTotal">Rp14.000</strong></div>
+              <button type="button" id="demoPayBtn" class="btn btn--sm" style="background:var(--color-primary);color:var(--color-on-primary)">Bayar QRIS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="cara-kerja">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="kicker">CARA KERJA</span>
+        <h2 class="section-title">Tiga langkah. Selesai.</h2>
+        <p class="section-sub">Dari daftar sampai transaksi pertama cuma butuh beberapa menit.</p>
+      </div>
+      <div class="steps">
+        <article class="step-card">
+          <div class="step-card__top"><span class="step-card__icon"><svg class="icon"><use href="#i-box"/></svg></span><span class="step-card__num">01</span></div>
+          <h3>Masukkan barang</h3>
+          <p>Scan barcode lewat kamera HP lalu isi harga modal dan jual.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-card__top"><span class="step-card__icon"><svg class="icon"><use href="#i-scan"/></svg></span><span class="step-card__num">02</span></div>
+          <h3>Layani pembeli</h3>
+          <p>Pilih barang atau scan langsung, hitung kembalian dan QRIS otomatis.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-card__top"><span class="step-card__icon"><svg class="icon"><use href="#i-check"/></svg></span><span class="step-card__num">03</span></div>
+          <h3>Cetak atau kirim struk</h3>
+          <p>Hubungkan printer Bluetooth 58mm atau bagikan struk via WhatsApp.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FITUR</span>
+        <h2 class="section-title">Semua yang warung butuhkan.</h2>
+        <p class="section-sub">Ringkas tanpa menu yang membingungkan kasir.</p>
+      </div>
+      <div class="bento-grid">
+        <article class="bento-card span-7">
+          <span class="bento-card__eyebrow"><svg class="icon icon--sm"><use href="#i-box"/></svg>STOK MULTI SATUAN</span>
+          <h3>Pcs, renceng, sampai dus.</h3>
+          <p>Stok otomatis terpotong sesuai satuan eceran yang dibeli pelanggan.</p>
+          <div class="mini-demo">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.875rem;font-weight:700">
+              <span>Kopi Sachet</span>
+              <span class="num" id="unitPrice">Rp15.000 / renceng</span>
+            </div>
+            <div class="chip-row" role="group" aria-label="Pilih satuan">
+              <button type="button" class="chip" aria-pressed="false" data-unit="Rp1.500 / pcs">pcs</button>
+              <button type="button" class="chip" aria-pressed="true" data-unit="Rp15.000 / renceng">renceng</button>
+              <button type="button" class="chip" aria-pressed="false" data-unit="Rp142.000 / dus">dus</button>
+            </div>
+          </div>
+        </article>
+        <article class="bento-card span-5">
+          <span class="bento-card__eyebrow"><svg class="icon icon--sm"><use href="#i-card"/></svg>PEMBAYARAN</span>
+          <h3>QRIS lunas otomatis.</h3>
+          <p>Saldo masuk utuh tanpa potongan platform tambahan.</p>
+          <div class="mini-demo" style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.875rem;font-weight:700">Status tagihan</span>
+            <span style="background:var(--color-success-soft);color:var(--color-success);padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:700">Lunas &middot; 2,4 dtk</span>
+          </div>
+        </article>
+        <article class="bento-card span-5">
+          <span class="bento-card__eyebrow"><svg class="icon icon--sm"><use href="#i-chart"/></svg>OMZET</span>
+          <h3>Jam ramai toko.</h3>
+          <p>Pantau jam penjualan tertinggi harian dalam satu grafik ringkas.</p>
+          <div class="mini-demo" style="display:flex;align-items:flex-end;gap:8px;height:72px">
+            <span style="flex:1;height:35%;background:var(--color-border-strong);border-radius:6px"></span>
+            <span style="flex:1;height:60%;background:var(--color-border-strong);border-radius:6px"></span>
+            <span style="flex:1;height:100%;background:var(--color-primary);border-radius:6px"></span>
+            <span style="flex:1;height:70%;background:var(--color-border-strong);border-radius:6px"></span>
+            <span style="flex:1;height:42%;background:var(--color-border-strong);border-radius:6px"></span>
+          </div>
+        </article>
+        <article class="bento-card span-7">
+          <span class="bento-card__eyebrow"><svg class="icon icon--sm"><use href="#i-pos"/></svg>OFFLINE-FIRST</span>
+          <h3>Sinyal putus, kasir tetap jalan.</h3>
+          <p>Semua transaksi tersimpan lokal di HP dan sinkron otomatis saat online kembali.</p>
+          <div class="mini-demo mono" style="font-size:.8125rem;display:flex;justify-content:space-between">
+            <span>sync_queue: 0 pending</span>
+            <span style="color:var(--color-primary-text);font-weight:700">OK</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mulai">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>Siap rapikan catatan warung hari ini?</h2>
+          <p>Pasang di HP Android dalam 5 menit, tanpa biaya berlangganan.</p>
+        </div>
+        <button type="button" class="btn btn--inverse btn--lg" id="ctaStartBtn">Download gratis</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">KasirWarung</div>
+        <p class="muted" style="font-size:.875rem;max-width:34ch">Aplikasi kasir dan QRIS ringan untuk warung dan UMKM Indonesia.</p>
+      </div>
+      <div>
+        <p class="footer__label">Produk</p>
+        <ul class="footer__list">
+          <li><a href="#cara-kerja">Cara kerja</a></li>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#mulai">Harga</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__label">Legal</p>
+        <ul class="footer__list">
+          <li><a href="#konten">Syarat &amp; ketentuan</a></li>
+          <li><a href="#konten">Kebijakan privasi</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 KasirWarung</span>
+      <span>Contoh referensi Nuansa UI/UX Design</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../ui-feedback.js"></script>
+<script>
+  // Theme toggle
+  document.querySelectorAll('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.mode;
+      document.documentElement.setAttribute('data-theme', m);
+      try { localStorage.setItem('nuansa-landing-mode', m); } catch (e) {}
+      document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+
+  // Mobile drawer
+  const navBtn = document.getElementById('navMenuBtn'), drawer = document.getElementById('navDrawer');
+  navBtn.addEventListener('click', () => {
+    const open = drawer.hidden;
+    drawer.hidden = !open;
+    navBtn.setAttribute('aria-expanded', String(open));
+  });
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { drawer.hidden = true; navBtn.setAttribute('aria-expanded', 'false'); }));
+
+  // Interactive hero POS demo
+  let total = 14000;
+  const fmt = new Intl.NumberFormat('id-ID');
+  document.querySelectorAll('[data-add]').forEach((el) => {
+    el.addEventListener('click', () => {
+      total += Number(el.dataset.add);
+      document.getElementById('demoTotal').textContent = 'Rp' + fmt.format(total);
+      UI.toast(`${el.dataset.name} ditambahkan`, { type: 'info' });
+    });
+  });
+  document.getElementById('demoPayBtn').addEventListener('click', () => {
+    UI.toast(`QRIS Rp${fmt.format(total)} lunas`, { type: 'success' });
+    total = 14000;
+    document.getElementById('demoTotal').textContent = 'Rp14.000';
+  });
+
+  // Interactive unit chips
+  document.querySelectorAll('[data-unit]').forEach((c) => {
+    c.addEventListener('click', () => {
+      document.getElementById('unitPrice').textContent = c.dataset.unit;
+      document.querySelectorAll('[data-unit]').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    });
+  });
+
+  document.getElementById('ctaStartBtn').addEventListener('click', () => {
+    UI.toast('Link download siap', { type: 'success' });
+  });
+</script>
+</body>
+</html>

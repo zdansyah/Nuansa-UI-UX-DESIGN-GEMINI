@@ -26,7 +26,10 @@ Saat dipakai di Gemini, versi Claude sering terasa "tidak diikuti" atau balik ke
 
 ### Yang Diubah di Versi Gemini Ini
 
-- **`SKILL.md` Self-Contained:** Semua aturan inti (anti-cliché, 4-step workflow, 6-line Design Direction Lock, rumus 60-30-10, 6 arketipe warna siap pakai, batas jumlah kata, skala 4/8px, fallback verifikasi) ada langsung di `SKILL.md`.
+- **`SKILL.md` Self-Contained:** Semua aturan inti (anti-cliché, 4-step workflow, 6-line Design Direction Lock, rumus 60-30-10, 6 arketipe warna siap pakai, batas jumlah kata, skala 4/8px) ada langsung di `SKILL.md`.
+- **Few-Shot Asset Anchoring (Penutup Gap vs Claude Opus):** Alih-alih membiarkan Gemini mengarang CSS dari nol berdasarkan aturan abstrak, Gemini diwajibkan memakai starter mekanik & contoh HTML nyata sebelum mengkustomisasi token:
+  - **Admin / Dashboard:** `assets/starter/nuansa.css` + `assets/examples/admin-produk.html` / `admin-statistik.html` + `assets/examples/skins.css`.
+  - **Landing / SaaS:** **`assets/starter/landing.css`** *(baru)* + **`assets/examples/landing-showcase.html`** *(baru, mendukung `?skin=organic|editorial|swiss` & dark mode)*.
 - **`references/color-selection.md`:** Panduan matematis & deterministik pemilihan warna (suhu kanvas → strategi aksen → turunan token otomatis → 5 mode palet `solid/pastel/tonal/duo/mono` → aturan dark mode).
 - **`references/reference-benchmarks.md`:** Bedah nyata 3 web referensi Indonesia (`sewaroeng.my.id`, `senyawer.web.id`, `streadpay.com`) sebagai arketipe konkret:
 
@@ -36,7 +39,7 @@ Saat dipakai di Gemini, versi Claude sering terasa "tidak diikuti" atau balik ke
 | **SeNyawer** (`senyawer.web.id`) | Editorial modern, creator SaaS | Putih `#ffffff` / `#fafafa` (dark `#000`/`#141414`), CTA `#111111`, **micro-aksen `#fe2c55`** (< 3%) | `Plus Jakarta Sans` (`-0.045em` display) · kartu `12–16px`, hero CTA pill | Mockup iPhone overlay live + stats strip 3 kolom + bento 7+5 / 5+7 |
 | **StreadPay** (`streadpay.com`) | Swiss stark, fintech API | Putih `#ffffff` + band `#f4f4f4` (dark `#000`/`#0b0b0b`), CTA `#000000`, garis `#dedede` | `Schibsted Grotesk` + `IBM Plex Mono` · **tombol kotak `10px`** (bukan pill) | Bot QRIS animasi + kalkulator biaya interaktif + CTA band `#000` |
 
-- **Verifikasi Adaptif:** Script otomatis (`check_all.js`, `find_pages.py`, `find_native_dialogs.py`) tetap didukung penuh saat Node/Playwright tersedia, ditambah **10-Point Self-Audit Gate** & panduan inspeksi browser saat Playwright tidak tersedia.
+- **Mandatory Verification Loop:** Wajib menjalankan `find_native_dialogs.py` + `style_audit.py` + `check_all.js` (atau screenshot Chrome `375px` & `1280px`) dan inspeksi visual sebelum selesai — tidak berhenti di draft pertama.
 - **`GEMINI.md` siap pakai:** File instruksi ringkas di root repo untuk ditempel langsung ke project Gemini CLI / Antigravity.
 
 ---

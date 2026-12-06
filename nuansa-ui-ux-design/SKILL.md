@@ -99,34 +99,42 @@ Never hardcode random hover/soft/text shades. Always compute or define these sem
 
 ---
 
-### Step 3 — Build with Non-Negotiable UI & UX Invariants
+### Step 3 — Build Like Claude Opus (Reuse Mechanics & Examples, Never Improvise)
 
-1. **Tokens & Foundation First:** Write `tokens.css` (or `:root` block) + base styles + shared components (`.btn`, `.card`, `.field`, `.badge`, `.modal`, `.table`) BEFORE building pages. Reuse mechanics from `assets/starter/nuansa.css` if plain HTML/CSS.
-2. **One Primary Action Per View:** At most 1 filled primary CTA per screen/hero/card (`--color-action`); other actions are secondary (`1px solid var(--color-border-strong)`), ghost, or text links. Side-by-side buttons MUST share identical height (`40px` default, `32px` sm, `48px` hero lg), radius, and font size, with ≥ 25% of control height as horizontal padding (`white-space: nowrap`).
-3. **Strict Text Diet (Indonesian & English):**
-   - Hero (headline + subtext + CTA): **≤ 30 words** (headline ≤ 8 words, subtext ≤ 2 lines).
-   - Card description: **≤ 15 words** (follow **1-1-1 anatomy**: 1 title + 1 muted meta line + 1 visual/number/action).
+**CRITICAL RULE — Why Gemini drifts when coding from scratch:** Reading abstract design rules and writing CSS from zero produces flatter, generic layouts. **ALWAYS anchor to the bundled starter mechanics and example files first:**
+
+| Project Type | Mandatory Base Mechanics | Reference Quality Anchor (Read First!) |
+|---|---|---|
+| **Admin / Dashboard / CRUD App** | Copy `assets/starter/nuansa.css` + `ui-controls.css` + `ui-feedback.js/.css` + `theme.js/.css` (+ `charts.js`) | `assets/examples/admin-produk.html`, `admin-statistik.html`, `skins.css` |
+| **Landing / SaaS / Product Site** | Copy `assets/starter/landing.css` + `ui-controls.css` + `ui-feedback.js/.css` | `assets/examples/landing-showcase.html` (`?skin=organic\|editorial\|swiss`) |
+| **Tailwind / React / Vue / Laravel / Bootstrap** | Port the **exact token values, spacing, radii, and component anatomy** from `nuansa.css` / `landing.css` into `@theme` / Sass / `--bs-*` (`references/frameworks-and-libraries.md`) | Same examples above |
+
+**How to apply:** Reuse the **mechanics** (grid, responsive stack tables, container-query action pairs, mobile drawer, focus rings, hatched progress, dark mode overrides) and **replace ONLY the skin tokens** (`:root` + `:root[data-theme="dark"]`) to match your locked Design Direction.
+
+**Non-Negotiable Polish Details (Must Include):**
+1. **One Inline SVG `<symbol>` Sprite:** Define crisp `viewBox="0 0 24 24"` `<symbol>` icons (`stroke="currentColor"`, `fill="none"`, `stroke-width="1.75"`, `16/20/24px`). Never mix icon packs or use emojis.
+2. **One Primary Action Per View:** At most 1 filled primary CTA per screen/hero/card (`--color-action`); others are secondary (`1px solid var(--color-border-strong)`), ghost, or text links. Side-by-side buttons MUST share height (`40px` default, `32px` sm, `44–48px` hero), radius, and font size (`white-space: nowrap`).
+3. **Strict Text Diet & Two-Tone Hierarchy:**
+   - Hero (headline + subtext + CTA): **≤ 30 words** (headline ≤ 8 words with `.hl-muted` or `.hl-mark`, subtext ≤ 2 lines).
+   - Card description: **≤ 15 words** (**1-1-1 anatomy**: 1 title + 1 muted meta line + 1 visual/number/action).
    - Button label: **≤ 3 words** (verb + object: *"Buka Dashboard"*, *"Simpan produk"*; NEVER *"OK"*, *"Submit"*, *"Klik di sini"*).
-   - Page intro under title: **0 or ≤ 12 words**. Replace prose with numbers, badges, progress rings, and live HTML/CSS mini-demos (like `sewaroeng.my.id`, `senyawer.web.id`, `streadpay.com`).
-4. **Product-as-Hero (Landing Pages):** Prefer an interactive HTML/CSS product mockup (phone preview, dashboard preview, or live calculator) over generic stock illustrations. Follow the 5–6 section rhythm: `Navbar → Hero + Proof Strip → Steps (3–4) → Bento Features + Mini-Demos → Offer/Pricing → CTA Band → Footer`.
-5. **Every State Covered:** Implement loading skeletons, empty states (icon + message + 1st action), inline form validation (`aria-invalid="true"` + `.field__error`), error + retry states, and `hover` / `:focus-visible` / `active` / `disabled` states on every interactive element.
-6. **Zero Native Browser Dialogs:** Never use `alert/confirm/prompt`. Use `assets/ui-feedback.js/.css` (`UI.toast`, `await UI.confirm`, `await UI.prompt`, `data-confirm="…"`) + `assets/ui-controls.css` (or framework dialog/toast).
-7. **Indonesian Formatting & Mobile-First:** Format IDR via `Intl.NumberFormat('id-ID')` (`Rp1.250.000`, `tabular-nums`, right-aligned in tables). Design for `360–375px` first (`min-width: 0` on flex/grid children, inputs `≥ 16px` on mobile to prevent iOS zoom, touch targets `≥ 40–44px`, no horizontal scroll).
+   - Tabular numerals (`font-variant-numeric: tabular-nums`) with small muted units (`120<small>pcs</small>`, `Rp68,8 jt`) via `Intl.NumberFormat('id-ID')`.
+4. **Product-as-Hero + Interactive Mini-Demos:** Landing heroes use a live interactive HTML/CSS phone or tool mockup (not stock art). Bento feature cards include real HTML/CSS mini-demos (clickable unit chips, live alert row, bar preview, hatched progress).
+5. **Every State & Zero Native Dialogs:** Implement loading skeletons, empty states (icon + message + 1st action), inline form validation (`aria-invalid="true"` + `.field__error`), error + retry, `hover` / `:focus-visible` / `active` / `disabled`, `table--stack` at `375px`, and anti-flash `<head>` theme boot script. Never use `alert/confirm/prompt` — use `assets/ui-feedback.js/.css` (`UI.toast`, `await UI.confirm`, `await UI.prompt`, `data-confirm="…"`).
 
 ---
 
-### Step 4 — Verification Gate (Tool-Adaptive)
+### Step 4 — Mandatory Verification Loop (Never Stop at Draft 1)
 
-Run the highest verification tier available in your environment before reporting done:
+Do NOT declare done after writing code once. Run verification and fix every finding:
 
-**Tier A — Full Automated Gate (when Node/Playwright/Python exist in the workspace):**
-1. Multi-page redesign: `python <skill>/scripts/find_pages.py <root> --verify REDESIGN-CHECKLIST.md` (must be 100% ticked, 0 missed pages).
-2. Native dialog scan: `python <skill>/scripts/find_native_dialogs.py <root>` (must be 0).
-3. Combined audit: `node <skill>/scripts/check_all.js --root <root> [--url <base>]` (checks responsive 375/1280px, overflow, overlaps, 60-30-10 accent share ≤ 25%, ≤ 2 fonts, 4/8px spacing, text budget, state_check, button consistency).
-
-**Tier B — Browser / Preview + Visual Inspection (Antigravity / No-Playwright Env):**
-1. Start the app/server or open the HTML artifact in the browser/preview (`375px` mobile and `1280px` desktop).
-2. Check live screenshots and DOM/styles for overflow, contrast (`≥ 4.5:1`), button height/radius consistency, and interactive states (empty form submit, modals, theme toggle).
+1. **Always run the zero-dependency Python checks:**
+   - `python3 <skill>/scripts/find_native_dialogs.py <root>` → **must be 0** native `alert/confirm/prompt`.
+   - `python3 <skill>/scripts/style_audit.py <root>` → verify zero off-grid `px` chaos, zero `!important` hacks, single icon library, and consolidated tokens.
+   - Multi-page apps: `python3 <skill>/scripts/find_pages.py <root> --verify REDESIGN-CHECKLIST.md` → **100% ticked, 0 missed pages**.
+2. **Visual & Layout Check (Playwright OR Headless Chrome / Browser Preview):**
+   - If Playwright is installed: run `node <skill>/scripts/check_all.js --root <root> [--url <base>]` until it prints `ALL CHECKS PASS`.
+   - Otherwise: open in browser preview or run `/usr/bin/google-chrome --headless --screenshot` at **`375px` (mobile)** and **`1280px` (desktop)**, **inspect the actual screenshots yourself**, and fix any overflow, overlap, clipped text, weak contrast, or uneven buttons.
 
 **Mandatory 10-Point Self-Audit (Always Verify Before Finishing):**
 - [ ] Direction locked & no AI clichés (no unrequested Inter+blue, purple-on-dark, gradients, or emoji icons)
@@ -160,6 +168,6 @@ Do NOT read all 25 files upfront. Open only the specific reference needed for th
 | **Reference screenshots or URLs** | `references/reference-images.md` · `references/discovery-questions.md` |
 | **Audit checklists & Nielsen heuristics** | `references/audit-checklist.md` · `references/heuristics.md` |
 
-**Bundled Assets (`assets/`):** `starter/nuansa.css` (mechanics + base reset), `examples/skins.css`, `examples/admin-produk.html`, `examples/admin-statistik.html`, `theme.js/.css` (runtime theming + picker), `ui-feedback.js/.css` (toast, confirm, prompt, inline validation, tooltips), `ui-controls.css` (styled native inputs), `ui-scroll.js`, `charts.js`.
+**Bundled Assets (`assets/`):** `starter/nuansa.css` (admin/app mechanics) · `starter/landing.css` (landing mechanics + `organic`/`editorial`/`swiss` skins) · `examples/skins.css` · `examples/admin-produk.html`, `admin-statistik.html`, `landing-showcase.html`, `styleguide.html` (quality anchors) · `theme.js/.css` (runtime theming + picker) · `ui-feedback.js/.css` (toast, confirm, prompt, inline validation, tooltips) · `ui-controls.css` (styled native inputs) · `ui-scroll.js` · `charts.js`.
 
 **Bundled Scripts (`scripts/`):** `check_all.js`, `responsive_check.js`, `state_check.js`, `find_pages.py`, `find_native_dialogs.py`, `style_audit.py`, `extract_colors.py`, `analyze_references.py`, `extract_design.js`, `before_after.js`, `make_styleguide.py`, `login_state.js`.
