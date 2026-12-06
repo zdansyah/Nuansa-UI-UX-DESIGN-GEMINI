@@ -12,8 +12,6 @@ Skill ini menjaga UI tetap **bersih, rapi, tidak kebanyakan teks, modern, respon
 
 ![Tiga Arketipe Nuansa Gemini Skill](docs/screenshots/tiga-arketipe-gemini.jpg)
 
-![Satu halaman enam gaya warna](docs/screenshots/enam-gaya-warna.jpg)
-
 ---
 
 ## Kenapa Gemini Sebelumnya Kurang Mengikuti Versi Claude?
@@ -79,7 +77,9 @@ cp GEMINI.md /path/to/project/GEMINI.md
 ├── dist/
 │   └── nuansa-ui-ux-design.skill    # Archive paket skill siap distribusi
 ├── docs/
-│   └── screenshots/enam-gaya-warna.jpg
+│   └── screenshots/
+│       ├── gemini-before-after.jpg  # Perbandingan Gemini tanpa skill vs Nuansa Gemini Skill
+│       └── tiga-arketipe-gemini.jpg # 3 arketipe (Warm Organic, Monochrome + Pop, Swiss Stark)
 └── nuansa-ui-ux-design/
     ├── SKILL.md                     # Inti skill (self-contained untuk Gemini: anti-slop, 4-step, warna, token, verifikasi)
     ├── references/
