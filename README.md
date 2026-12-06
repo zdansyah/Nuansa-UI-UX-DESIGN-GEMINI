@@ -10,7 +10,7 @@ Skill ini bersifat **universal / global**: berlaku untuk **website apa pun, web 
 
 ### Satu Skill Universal: Web, SaaS, Admin Dashboard, Dark Tech & Mobile/APK
 
-![Satu Skill Universal Nuansa Gemini](docs/screenshots/nuansa-global-showcase.jpg)
+![Satu Skill Universal Nuansa Gemini](docs/screenshots/nuansa-showcase.jpg)
 
 ---
 
@@ -85,7 +85,7 @@ cp GEMINI.md /path/to/project/GEMINI.md
 ├── docs/
 │   └── screenshots/
 │       ├── gemini-before-after.jpg      # Perbandingan Gemini tanpa skill vs Nuansa Gemini Skill
-│       └── nuansa-global-showcase.jpg   # Showcase nyata: Landing, Analytics Dashboard, Dark Tech, Swiss & Mobile/APK 375px
+│       └── nuansa-showcase.jpg          # Showcase nyata: Landing, Analytics Dashboard, Dark Tech, Swiss & Mobile/APK 375px
 └── nuansa-ui-ux-design/
     ├── SKILL.md                     # Inti skill (self-contained untuk Gemini: anti-slop, 4-step, warna, token, verifikasi)
     ├── references/
