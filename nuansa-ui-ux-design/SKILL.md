@@ -1,0 +1,165 @@
+---
+name: nuansa-ui-ux-design
+description: Design, build, redesign, and polish any website, landing page, admin panel, dashboard, e-commerce, or web app into a clean, minimalist, low-text, accessible, responsive, token-driven UI without breaking existing features. Trigger on "redesign", "rapikan tampilan", "perbaiki UI", "biar tidak jadul", "modern", "minimalist", "responsive", "ganti alert jadi modal", "bikin mirip referensi", "tema / dark mode / ganti warna", or any new frontend/UI build (HTML/CSS/JS, Tailwind, React, Next.js, Vue, Laravel, Bootstrap). Optimized for Gemini agents with deterministic color math, anti-cliché guardrails, and full-page coverage.
+---
+
+# Nuansa UI/UX Design (Gemini Edition)
+
+Build or redesign any web UI so it feels **calm, crisp, low-text, modern, responsive, and easy to re-theme** — while keeping **100% of existing routes, form names, handlers, and permissions working**.
+
+> **The One-Line Test:** *Is it clean, tidy, and light on text?* ("bersih, rapi, tidak kebanyakan teks").
+> **Execution Rule:** Read this file completely, lock a concrete **Design Direction** first, write **semantic tokens (`:root`)** before any component/page styles, and **never** fall back to generic AI defaults.
+
+---
+
+## 1. Forbidden AI Clichés (NEVER Ship These)
+
+UNLESS the user explicitly asks for them, **NEVER** generate:
+1. **Default AI Palette:** `Inter` + `#3b82f6` blue or `#6366f1`/`#8b5cf6` purple-violet gradients on dark backgrounds.
+2. **Purple-on-Dark Glow:** Dark slate (`#0f172a`) with glowing purple/pink borders or neon mesh blobs.
+3. **Gradient Buttons / Gradient Headline Text:** Keep buttons solid (`--color-action`) and headlines crisp 1-tone or 2-tone (`--color-text` + `--color-text-muted`).
+4. **Heavy Shadows Everywhere:** Prefer `1px solid var(--color-border)` hairlines or clean background contrast over stacked `box-shadow`s.
+5. **Emoji as UI Icons:** Never put `🚀`, `✨`, `🔥`, `⚙️` inside buttons, nav items, or KPI headers. Use **ONE** SVG icon set (`lucide` or clean inline `<svg>`), at `16px / 20px / 24px`, single stroke (`1.5–1.75`), `stroke="currentColor"`.
+6. **Text Walls & Filler Copy:** Never write "Selamat datang di…", 3-sentence card paragraphs, or redundant subtitles repeating the title.
+7. **Native Browser Popups / OS Controls:** Never leave `alert()`, `confirm()`, `prompt()`, browser validation bubbles, or `title="..."` tooltips. Replace with `assets/ui-feedback.js/.css` + `assets/ui-controls.css` (or the stack's equivalent dialog/toast).
+8. **Partial Redesigns:** Never restyle only the home/dashboard page while leaving login, register, settings, modals, tabs, or 404 in the old look.
+9. **Nuansa House Skin by Default:** Never ship `assets/starter/nuansa.css`'s default violet (`#6d5efc`) unchanged — always derive the project's own identity.
+
+---
+
+## 2. Scope Router (Pick Scope Before Acting)
+
+| Scope | What to do | What to skip |
+|---|---|---|
+| **Quick Fix** ("rapikan tombol ini", 1 bug) | Fix in the shared token/component file (`--color-*`, `.btn`, `.card`), never a page-level `!important` hack. | Discovery questions, full checklist |
+| **Single Page / New Landing** | Lock Direction (Step 1) → Define `:root` tokens (Step 2) → Build/restyle page + states (Step 3) → Verify (Step 4). | Multi-page scanner |
+| **Full Redesign** (existing multi-page app) | Run `scripts/find_pages.py <root> --out REDESIGN-CHECKLIST.md` + `find_native_dialogs.py` + `style_audit.py` → Direction → Tokens & Core Components FIRST → Pages in batches of 3–5 → `check_all.js`. | — |
+| **New Multi-Page Site** | Lock Direction → Write `REDESIGN-CHECKLIST.md` page list → Tokens & Components → Pages → Verify. | Feature-regression steps |
+
+---
+
+## 3. Mandatory Workflow (4 Steps)
+
+### Step 1 — Understand & Lock Design Direction (Before Writing CSS/HTML)
+
+**If redesigning an existing project:**
+1. Detect the stack (`package.json`, `composer.json`, HTML `<link>` tags) — theme the existing library (Tailwind `@theme`, Bootstrap Sass/`--bs-*`, shadcn, MUI, Filament) at its **source of truth** (`references/frameworks-and-libraries.md`). Never load a second CSS framework.
+2. Inventory features before touching markup: preserve every `id`, `name`, `action`, `method`, `data-*`, CSRF token, permission check (`@can`, `v-if`), and JS event hook.
+3. For multi-page apps, generate `REDESIGN-CHECKLIST.md` with `python <skill>/scripts/find_pages.py <root> --out REDESIGN-CHECKLIST.md` and scan `find_native_dialogs.py <root>`.
+
+**If taste/references are open on a new site or large redesign:**
+- If the user already gave a reference URL/image, brand color, or said *"langsung saja / terserah"*: **DO NOT ask questions — infer & proceed immediately.**
+- Otherwise, ask at most **1 compact message** (3–4 multiple-choice items using `ask_question` if available, always offering *"Lewati — pakai rekomendasi"*). See `references/discovery-questions.md`.
+- If reference images exist (`design-references/`), run `python <skill>/scripts/analyze_references.py`. If a reference URL is given, inspect it (`scripts/extract_design.js` or browser inspection) and apply **Borrow the feel (1 accent, shape, type mood, 1 signature detail) · Leave behind the noise (extra colors, long text, clutter)**.
+
+**MANDATORY DIRECTION LOCK:** Before writing CSS/HTML/JSX, decide and state (internally or briefly in your plan) this exact 6-line spec, ensuring **at least 3 dimensions differ** from generic defaults:
+```text
+Design Direction — <Project>
+- Personality: <3 words, e.g. hangat · praktis · jujur>
+- Archetype & Color Strategy: <pick from Section 4 below, 60-30-10 hexes>
+- Typography: <1–2 families + display tracking + scale>
+- Shape & Surfaces: <card radius, control radius, border vs shadow>
+- Signature Detail: <ONE memorable visual or interactive element>
+- Sameness Check: Not Inter+blue? ✔ | Not purple-on-dark? ✔ | 1 primary CTA? ✔
+```
+
+---
+
+### Step 2 — Deterministic Color & Typography Selection
+
+#### A. Color 60-30-10 Formula (Pick ONE Archetype, Never Mix Randomly)
+Read `references/color-selection.md` for full math & dark mode tokens. Start from one of these proven systems:
+
+| Archetype | Best For | ~60% Canvas (`--color-bg`) | ~30% Surface & Ink | ~10% Accent (`--color-primary` / `--color-action`) | Shape & Vibe |
+|---|---|---|---|---|---|
+| **1. Warm Organic** *(ref: `sewaroeng.my.id`)* | UMKM, retail, food, bakery, hospitality | `#f5f6f2` (sage off-white) or `#f6f0e6` (cream) | `#ffffff` cards, `1px solid #e3e6df`, ink `#1a1f1b`, muted `#5f665f` | `#367346` forest green or `#b4532a` terracotta (both `--color-primary` & CTA) | Cards `20px`, pills `999px`, `Manrope` or `Fraunces + Nunito` |
+| **2. Monochrome + Micro-Pop** *(ref: `senyawer.web.id`)* | Creator SaaS, modern landing, consumer apps | `#ffffff` (dark: `#000000`) | `#fafafa` cards (`#141414`), `1px solid #e5e5e5`, ink `#111111` (`#ffffff`) | CTA = `#111111` ink; **1 micro-accent** (`#fe2c55` crimson or `#d4ff3a` lime) ONLY on kickers/badges/1 highlight | Cards `12–16px`, hero CTA `999px`, `Plus Jakarta Sans` |
+| **3. Swiss Stark Editorial** *(ref: `streadpay.com`)* | Fintech API, dev tools, B2B, legal/docs | `#ffffff` + `#f4f4f4` band (dark: `#000`/`#0b0b0b`) | `#f7f7f7` (`#141414`), `1px solid #dedede`, ink `#000000` (`#ffffff`) | CTA = `#000000` (inverted `#fff` in dark); color ONLY in semantic status & dark `#0b0b0b` code blocks | **Crisp `10px` rect buttons** (not pill), `Schibsted Grotesk` + `IBM Plex Mono` |
+| **4. Soft Bento** *(ref: Preset 2)* | Admin panels, analytics dashboards | `#eef1f5` cool gray | `#fbfcfd` borderless cards, ink `#111318`, muted `#6b7280` | Ink `#111318` for active nav/CTA; 1 brand accent for active chart bar/links; uniform-lightness soft tints | Cards `24px`, controls `9999px` or `10px`, `Plus Jakarta Sans` |
+| **5. Dark-First Tech** *(ref: `skins.css`)* | Dev tools, infra, monitoring, media | `#0a0c0f` near-black | `#11151a` cards, `1px solid #222831`, text `#e7eaee`, muted `#9aa3b0` | `#3ddc97` electric mint or `#38bdf8` cyan (NEVER purple!) | Sharp `6–8px` radius, uppercase mono labels (`11px`) |
+| **6. Pastel Blocks** *(ref: Preset 7)* | Education, kids, wellness, booking | `#f4f5f9` | `#ffffff` + category pastel fills (`L ≈ 90%`: `#a5b4fc`, `#fdba74`, `#86efac`) | Ink `#111111` pill CTAs & active chips | Round `24px` cards, `9999px` pills, `Urbanist` or `Outfit` |
+
+#### B. Mandatory Color Derivation Rules (When Using a Brand Hex `P`)
+Never hardcode random hover/soft/text shades. Always compute or define these semantic tokens in `:root`:
+- `--color-primary`: `P` (keep total saturated accent ≤ 10–15% of viewport; > 25% is a fail).
+- `--color-on-primary`: `#ffffff` if `contrast(P, #fff) >= contrast(P, #000)`, else `#0a0a0a` (critical for lime/yellow/cyan!).
+- `--color-primary-hover`: mix `P` 8–14% toward black (light accents need black mix).
+- `--color-primary-soft`: mix `P` 90% toward white (light mode) or `rgb(R G B / 0.16)` (dark mode).
+- `--color-primary-text`: darken `P` until contrast on `--color-surface` is **≥ 4.5:1** (e.g., lime `#d4ff3a` → `#4d6400` text on white!).
+- **Dark mode rule:** Override neutral/surface/soft tokens under `:root[data-theme="dark"]`, flip `--color-ink` to near-white, and convert all `*-soft` / `--tint-*` tokens to `rgb(... / 0.16)` so badges never glow bright white.
+- **Runtime theming:** When users/admins need live color switching, copy `assets/theme.js` + `assets/theme.css` (auto-computes all contrast-safe tokens and supports `solid | pastel | tonal | duo | mono`).
+
+#### C. Typography & Spacing Invariants (Exact Numbers)
+- **Font Families:** Max **1–2 families** (`--font-sans`, optional `--font-display` or `--font-mono` for code/numbers). Force `button, input, select, textarea { font: inherit; color: inherit; }`.
+- **Type Scale (6–8 steps max):** `12, 14, 16, 18, 20, 24, 30, 36–72px` (`clamp()` for display). Never invent `13, 15, 17, 19px` one-offs. Body: `16px` public (`14–15px` dense admin).
+- **Display Hierarchy:** `h1` uses weight `700–800`, tight tracking (`-0.025em` to `-0.045em`), `line-height: 0.98–1.15`; `h1 > h2 > h3`.
+- **Weights:** **2–3 weights max** (`400`, `500/600`, `700/800`).
+- **4/8px Spacing Scale ONLY:** `4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128px` (`6/10/14px` ONLY inside small badges/pills). Never `5, 7, 11, 13, 15px`.
+- **Container & Alignment:** One centered container (`1120–1240px` marketing, `760px` single-task tool, up to `1440px` admin) shared by **navbar, sections, and footer** so left/right edges align cleanly.
+
+---
+
+### Step 3 — Build with Non-Negotiable UI & UX Invariants
+
+1. **Tokens & Foundation First:** Write `tokens.css` (or `:root` block) + base styles + shared components (`.btn`, `.card`, `.field`, `.badge`, `.modal`, `.table`) BEFORE building pages. Reuse mechanics from `assets/starter/nuansa.css` if plain HTML/CSS.
+2. **One Primary Action Per View:** At most 1 filled primary CTA per screen/hero/card (`--color-action`); other actions are secondary (`1px solid var(--color-border-strong)`), ghost, or text links. Side-by-side buttons MUST share identical height (`40px` default, `32px` sm, `48px` hero lg), radius, and font size, with ≥ 25% of control height as horizontal padding (`white-space: nowrap`).
+3. **Strict Text Diet (Indonesian & English):**
+   - Hero (headline + subtext + CTA): **≤ 30 words** (headline ≤ 8 words, subtext ≤ 2 lines).
+   - Card description: **≤ 15 words** (follow **1-1-1 anatomy**: 1 title + 1 muted meta line + 1 visual/number/action).
+   - Button label: **≤ 3 words** (verb + object: *"Buka Dashboard"*, *"Simpan produk"*; NEVER *"OK"*, *"Submit"*, *"Klik di sini"*).
+   - Page intro under title: **0 or ≤ 12 words**. Replace prose with numbers, badges, progress rings, and live HTML/CSS mini-demos (like `sewaroeng.my.id`, `senyawer.web.id`, `streadpay.com`).
+4. **Product-as-Hero (Landing Pages):** Prefer an interactive HTML/CSS product mockup (phone preview, dashboard preview, or live calculator) over generic stock illustrations. Follow the 5–6 section rhythm: `Navbar → Hero + Proof Strip → Steps (3–4) → Bento Features + Mini-Demos → Offer/Pricing → CTA Band → Footer`.
+5. **Every State Covered:** Implement loading skeletons, empty states (icon + message + 1st action), inline form validation (`aria-invalid="true"` + `.field__error`), error + retry states, and `hover` / `:focus-visible` / `active` / `disabled` states on every interactive element.
+6. **Zero Native Browser Dialogs:** Never use `alert/confirm/prompt`. Use `assets/ui-feedback.js/.css` (`UI.toast`, `await UI.confirm`, `await UI.prompt`, `data-confirm="…"`) + `assets/ui-controls.css` (or framework dialog/toast).
+7. **Indonesian Formatting & Mobile-First:** Format IDR via `Intl.NumberFormat('id-ID')` (`Rp1.250.000`, `tabular-nums`, right-aligned in tables). Design for `360–375px` first (`min-width: 0` on flex/grid children, inputs `≥ 16px` on mobile to prevent iOS zoom, touch targets `≥ 40–44px`, no horizontal scroll).
+
+---
+
+### Step 4 — Verification Gate (Tool-Adaptive)
+
+Run the highest verification tier available in your environment before reporting done:
+
+**Tier A — Full Automated Gate (when Node/Playwright/Python exist in the workspace):**
+1. Multi-page redesign: `python <skill>/scripts/find_pages.py <root> --verify REDESIGN-CHECKLIST.md` (must be 100% ticked, 0 missed pages).
+2. Native dialog scan: `python <skill>/scripts/find_native_dialogs.py <root>` (must be 0).
+3. Combined audit: `node <skill>/scripts/check_all.js --root <root> [--url <base>]` (checks responsive 375/1280px, overflow, overlaps, 60-30-10 accent share ≤ 25%, ≤ 2 fonts, 4/8px spacing, text budget, state_check, button consistency).
+
+**Tier B — Browser / Preview + Visual Inspection (Antigravity / No-Playwright Env):**
+1. Start the app/server or open the HTML artifact in the browser/preview (`375px` mobile and `1280px` desktop).
+2. Check live screenshots and DOM/styles for overflow, contrast (`≥ 4.5:1`), button height/radius consistency, and interactive states (empty form submit, modals, theme toggle).
+
+**Mandatory 10-Point Self-Audit (Always Verify Before Finishing):**
+- [ ] Direction locked & no AI clichés (no unrequested Inter+blue, purple-on-dark, gradients, or emoji icons)
+- [ ] All colors/spacing/radii come from `:root` / `@theme` tokens (60-30-10 respected, accent ≤ 15–25%)
+- [ ] Max 1–2 font families, 2–3 weights, scale steps only, `font: inherit` on form controls/buttons
+- [ ] Spacing strictly on 4/8px grid; header, sections, and footer share one container width
+- [ ] 1 primary action per view; side-by-side buttons equal height & never wrap/cramp
+- [ ] Text diet met (cards ≤ 15 words, buttons ≤ 3 words, headings ≤ 8 words, no filler intro)
+- [ ] Zero `alert()` / `confirm()` / `prompt()` or native validation bubbles
+- [ ] All states present (hover, focus-visible, loading, empty, error, inline validation)
+- [ ] Responsive at `375px`, `768px`, `1280px` with zero horizontal overflow
+- [ ] All original routes, form fields, handlers, and permissions preserved (all checklist pages ticked)
+
+---
+
+## 4. On-Demand References (Read Only What Matches Your Task)
+
+Do NOT read all 25 files upfront. Open only the specific reference needed for the task:
+
+| When building / fixing… | Read |
+|---|---|
+| **Choosing colors, dark mode, brand math** | `references/color-selection.md` · `references/theming.md` |
+| **Landing page / SaaS / Indonesian product site** | `references/landing-page.md` · `references/reference-benchmarks.md` (`sewaroeng`, `senyawer`, `streadpay`) |
+| **Design direction & presets** | `references/design-direction.md` · `references/style-presets.md` |
+| **Admin panel, sidebar, tables, KPI dashboards** | `references/admin-panel.md` · `references/data-dashboards.md` |
+| **E-commerce, auth, company profile, blog, tool, PWA** | `references/site-types.md` · `references/mobile-app.md` |
+| **Bootstrap, AdminLTE, Stisla, Tailwind, shadcn, Filament** | `references/frameworks-and-libraries.md` |
+| **Components (buttons, forms, modals, tables, chips)** | `references/components.md` · `references/native-ui.md` |
+| **Layout grids, split headers, alignment** | `references/layout-system.md` · `references/visual-fundamentals.md` · `references/standards.md` |
+| **UX flows, copywriting, states, a11y, performance** | `references/ux-flows.md` · `references/content-clarity.md` · `references/states-and-edge-cases.md` · `references/accessibility.md` · `references/performance.md` |
+| **Reference screenshots or URLs** | `references/reference-images.md` · `references/discovery-questions.md` |
+| **Audit checklists & Nielsen heuristics** | `references/audit-checklist.md` · `references/heuristics.md` |
+
+**Bundled Assets (`assets/`):** `starter/nuansa.css` (mechanics + base reset), `examples/skins.css`, `examples/admin-produk.html`, `examples/admin-statistik.html`, `theme.js/.css` (runtime theming + picker), `ui-feedback.js/.css` (toast, confirm, prompt, inline validation, tooltips), `ui-controls.css` (styled native inputs), `ui-scroll.js`, `charts.js`.
+
+**Bundled Scripts (`scripts/`):** `check_all.js`, `responsive_check.js`, `state_check.js`, `find_pages.py`, `find_native_dialogs.py`, `style_audit.py`, `extract_colors.py`, `analyze_references.py`, `extract_design.js`, `before_after.js`, `make_styleguide.py`, `login_state.js`.
