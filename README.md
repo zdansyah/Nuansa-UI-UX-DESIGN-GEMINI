@@ -4,6 +4,14 @@ Adaptasi khusus **Gemini** (Gemini CLI, Antigravity, Gemini Agents) dari skill [
 
 Skill ini menjaga UI tetap **bersih, rapi, tidak kebanyakan teks, modern, responsive, aksesibel, dan mudah diganti temanya** untuk semua jenis website, **tanpa merusak fitur yang sudah ada**.
 
+### Contoh Perbedaan Output di Gemini (Tanpa Skill vs Nuansa Gemini Skill)
+
+![Perbedaan Output Gemini Tanpa Skill vs Nuansa Gemini Skill](docs/screenshots/gemini-before-after.jpg)
+
+### Satu Skill, Tiga Identitas Berbeda (Terinspirasi Sewaroeng, SeNyawer, StreadPay)
+
+![Tiga Arketipe Nuansa Gemini Skill](docs/screenshots/tiga-arketipe-gemini.jpg)
+
 ![Satu halaman enam gaya warna](docs/screenshots/enam-gaya-warna.jpg)
 
 ---
