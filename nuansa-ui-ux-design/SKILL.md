@@ -1,14 +1,14 @@
 ---
 name: nuansa-ui-ux-design
-description: Design, build, redesign, and polish any website, landing page, admin panel, dashboard, e-commerce, or web app into a clean, minimalist, low-text, accessible, responsive, token-driven UI without breaking existing features. Trigger on "redesign", "rapikan tampilan", "perbaiki UI", "biar tidak jadul", "modern", "minimalist", "responsive", "ganti alert jadi modal", "bikin mirip referensi", "tema / dark mode / ganti warna", or any new frontend/UI build (HTML/CSS/JS, Tailwind, React, Next.js, Vue, Laravel, Bootstrap). Optimized for Gemini agents with deterministic color math, anti-cliché guardrails, and full-page coverage.
+description: Universal UI/UX design system and redesign skill for ANY website, web app, SaaS landing page, admin dashboard, e-commerce store, utility tool, portfolio, auth flow, or mobile/PWA/APK webview UI in any language or stack (HTML/CSS/JS, Tailwind, React, Next.js, Vue, Laravel, Bootstrap). Trigger on "build UI", "create web/app/tool", "redesign", "rapikan tampilan", "perbaiki UI", "biar tidak jadul", "modern", "minimalist", "responsive", "ganti alert jadi modal", "dark mode / theme", or any frontend task. Optimized for Gemini with deterministic 60-30-10 color math, anti-cliché bans, few-shot starter reuse, and full-route verification.
 ---
 
-# Nuansa UI/UX Design (Gemini Edition)
+# Nuansa UI/UX Design (Gemini Global Edition)
 
-Build or redesign any web UI so it feels **calm, crisp, low-text, modern, responsive, and easy to re-theme** — while keeping **100% of existing routes, form names, handlers, and permissions working**.
+Universal design system for **any website, web app, SaaS, admin panel, single-function tool, or mobile/PWA/APK UI** in any language. Makes every screen **calm, crisp, low-text, modern, responsive, accessible, and themeable** — while keeping **100% of existing routes, form fields, handlers, and permissions working**.
 
 > **The One-Line Test:** *Is it clean, tidy, and light on text?* ("bersih, rapi, tidak kebanyakan teks").
-> **Execution Rule:** Read this file completely, lock a concrete **Design Direction** first, write **semantic tokens (`:root`)** before any component/page styles, and **never** fall back to generic AI defaults.
+> **Execution Rule:** Always apply this skill regardless of domain (SaaS, e-commerce, company profile, utility tool, dashboard, mobile/APK webview). Lock a concrete **Design Direction** first, reuse the bundled **starter mechanics + example anchors**, and **never** fall back to generic AI defaults.
 
 ---
 
@@ -106,7 +106,10 @@ Never hardcode random hover/soft/text shades. Always compute or define these sem
 | Project Type | Mandatory Base Mechanics | Reference Quality Anchor (Read First!) |
 |---|---|---|
 | **Admin / Dashboard / CRUD App** | Copy `assets/starter/nuansa.css` + `ui-controls.css` + `ui-feedback.js/.css` + `theme.js/.css` (+ `charts.js`) | `assets/examples/admin-produk.html`, `admin-statistik.html`, `skins.css` |
-| **Landing / SaaS / Product Site** | Copy `assets/starter/landing.css` + `ui-controls.css` + `ui-feedback.js/.css` | `assets/examples/landing-showcase.html` (`?skin=organic\|editorial\|swiss`) |
+| **Landing / SaaS / Company Profile** | Copy `assets/starter/landing.css` + `ui-controls.css` + `ui-feedback.js/.css` | `assets/examples/landing-showcase.html` (`?skin=organic\|editorial\|swiss`) |
+| **Utility Tool / Calculator / Converter** | Narrow centered container (`760px`), tool output as hero (`landing.css` / `nuansa.css`), copy toast via `ui-feedback.js` | `references/landing-page.md` ("Single-task tool pages"), `references/site-types.md` |
+| **Mobile Web / PWA / APK WebView** | Use `nuansa.css` mobile-first tokens + bottom nav (`env(safe-area-inset-bottom)`), `44px` touch targets, bottom sheets | `references/mobile-app.md`, `references/site-types.md` |
+| **E-Commerce / Booking / Auth / Blog** | Reuse `nuansa.css` or `landing.css` tokens + 1-1-1 product/offer cards, `.prose` for long-form reading | `references/site-types.md` |
 | **Tailwind / React / Vue / Laravel / Bootstrap** | Port the **exact token values, spacing, radii, and component anatomy** from `nuansa.css` / `landing.css` into `@theme` / Sass / `--bs-*` (`references/frameworks-and-libraries.md`) | Same examples above |
 
 **How to apply:** Reuse the **mechanics** (grid, responsive stack tables, container-query action pairs, mobile drawer, focus rings, hatched progress, dark mode overrides) and **replace ONLY the skin tokens** (`:root` + `:root[data-theme="dark"]`) to match your locked Design Direction.
@@ -114,12 +117,12 @@ Never hardcode random hover/soft/text shades. Always compute or define these sem
 **Non-Negotiable Polish Details (Must Include):**
 1. **One Inline SVG `<symbol>` Sprite:** Define crisp `viewBox="0 0 24 24"` `<symbol>` icons (`stroke="currentColor"`, `fill="none"`, `stroke-width="1.75"`, `16/20/24px`). Never mix icon packs or use emojis.
 2. **One Primary Action Per View:** At most 1 filled primary CTA per screen/hero/card (`--color-action`); others are secondary (`1px solid var(--color-border-strong)`), ghost, or text links. Side-by-side buttons MUST share height (`40px` default, `32px` sm, `44–48px` hero), radius, and font size (`white-space: nowrap`).
-3. **Strict Text Diet & Two-Tone Hierarchy:**
+3. **Strict Text Diet & Two-Tone Hierarchy:** Match the user's language (English, Indonesian, etc.).
    - Hero (headline + subtext + CTA): **≤ 30 words** (headline ≤ 8 words with `.hl-muted` or `.hl-mark`, subtext ≤ 2 lines).
    - Card description: **≤ 15 words** (**1-1-1 anatomy**: 1 title + 1 muted meta line + 1 visual/number/action).
-   - Button label: **≤ 3 words** (verb + object: *"Buka Dashboard"*, *"Simpan produk"*; NEVER *"OK"*, *"Submit"*, *"Klik di sini"*).
-   - Tabular numerals (`font-variant-numeric: tabular-nums`) with small muted units (`120<small>pcs</small>`, `Rp68,8 jt`) via `Intl.NumberFormat('id-ID')`.
-4. **Product-as-Hero + Interactive Mini-Demos:** Landing heroes use a live interactive HTML/CSS phone or tool mockup (not stock art). Bento feature cards include real HTML/CSS mini-demos (clickable unit chips, live alert row, bar preview, hatched progress).
+   - Button label: **≤ 3 words** (verb + object: *"Save product"*, *"Open Dashboard"*, *"Simpan produk"*; NEVER *"OK"*, *"Submit"*, *"Click here"*).
+   - Tabular numerals (`font-variant-numeric: tabular-nums`) with small muted units (`120<small>pcs</small>`, `$1,680`, `Rp68,8 jt`) formatted via `Intl.NumberFormat` matching `<html lang>`.
+4. **Product-as-Hero + Interactive Mini-Demos:** Landing heroes use a live interactive HTML/CSS product preview or working tool (not stock art). Bento feature cards include real HTML/CSS mini-demos (clickable chips, live status row, bar preview, hatched progress).
 5. **Every State & Zero Native Dialogs:** Implement loading skeletons, empty states (icon + message + 1st action), inline form validation (`aria-invalid="true"` + `.field__error`), error + retry, `hover` / `:focus-visible` / `active` / `disabled`, `table--stack` at `375px`, and anti-flash `<head>` theme boot script. Never use `alert/confirm/prompt` — use `assets/ui-feedback.js/.css` (`UI.toast`, `await UI.confirm`, `await UI.prompt`, `data-confirm="…"`).
 
 ---

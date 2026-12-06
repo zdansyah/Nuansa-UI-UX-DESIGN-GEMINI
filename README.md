@@ -1,16 +1,16 @@
-# Nuansa UI/UX Design — Gemini Skill
+# Nuansa UI/UX Design — Gemini Global Skill
 
 Adaptasi khusus **Gemini** (Gemini CLI, Antigravity, Gemini Agents) dari skill [nuansa-ui-ux-design](https://github.com/zdansyah/nuansa-ui-ux-design-Skill-Agent) yang sebelumnya dioptimalkan untuk Claude Code / Claude.ai.
 
-Skill ini menjaga UI tetap **bersih, rapi, tidak kebanyakan teks, modern, responsive, aksesibel, dan mudah diganti temanya** untuk semua jenis website, **tanpa merusak fitur yang sudah ada**.
+Skill ini bersifat **universal / global**: berlaku untuk **website apa pun, web app, SaaS, admin dashboard, toko online, single-function tools, portfolio, halaman auth, hingga mobile web / PWA / APK WebView** dalam bahasa dan framework apa saja (HTML/CSS/JS, Tailwind, React, Next.js, Vue, Laravel, Bootstrap) — **tanpa merusak fitur yang sudah ada**.
 
 ### Contoh Perbedaan Output di Gemini (Tanpa Skill vs Nuansa Gemini Skill)
 
 ![Perbedaan Output Gemini Tanpa Skill vs Nuansa Gemini Skill](docs/screenshots/gemini-before-after.jpg)
 
-### Satu Skill, Tiga Identitas Berbeda (Terinspirasi Sewaroeng, SeNyawer, StreadPay)
+### Satu Skill Universal: Web, SaaS, Admin Dashboard, Dark Tech & Mobile/APK
 
-![Tiga Arketipe Nuansa Gemini Skill](docs/screenshots/tiga-arketipe-gemini.jpg)
+![Satu Skill Universal Nuansa Gemini](docs/screenshots/nuansa-global-showcase.jpg)
 
 ---
 
@@ -65,10 +65,10 @@ Salin `GEMINI.md` ke root project Anda agar Gemini selalu mengunci *Design Direc
 cp GEMINI.md /path/to/project/GEMINI.md
 ```
 
-### 4. Contoh Prompt
+### 4. Contoh Prompt (Universal untuk Semua Jenis Produk)
 > Rapikan tampilan admin panel ini biar modern dan minimalis, responsive, ganti semua alert() jadi modal, dan pastikan warnanya bisa diganti dari satu tempat.
 >
-> Buatkan landing page untuk aplikasi kasir UMKM dengan gaya hangat dan bersih seperti referensi `sewaroeng.my.id`.
+> Buatkan UI aplikasi web / PWA / tools kalkulator / SaaS dashboard yang bersih, low-text, support light & dark mode, dan lolos cek 375px & 1280px.
 
 ---
 
@@ -81,8 +81,8 @@ cp GEMINI.md /path/to/project/GEMINI.md
 │   └── nuansa-ui-ux-design.skill    # Archive paket skill siap distribusi
 ├── docs/
 │   └── screenshots/
-│       ├── gemini-before-after.jpg  # Perbandingan Gemini tanpa skill vs Nuansa Gemini Skill
-│       └── tiga-arketipe-gemini.jpg # 3 arketipe (Warm Organic, Monochrome + Pop, Swiss Stark)
+│       ├── gemini-before-after.jpg      # Perbandingan Gemini tanpa skill vs Nuansa Gemini Skill
+│       └── nuansa-global-showcase.jpg   # Showcase nyata: Landing, Analytics Dashboard, Dark Tech, Swiss & Mobile/APK 375px
 └── nuansa-ui-ux-design/
     ├── SKILL.md                     # Inti skill (self-contained untuk Gemini: anti-slop, 4-step, warna, token, verifikasi)
     ├── references/
